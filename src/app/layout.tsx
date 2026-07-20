@@ -16,9 +16,6 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "paschafps Quality Method — Browser Video Processor",
   description: "Apply ITS scale to your video using client-side FFmpeg. No upload, no server. Supports 60/120/240 FPS.",
-  icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
-  },
 };
 
 export default function RootLayout({

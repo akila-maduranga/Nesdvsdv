@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useRef } from 'react';
 import { FFmpeg } from '@ffmpeg/ffmpeg';
-import { fetchFile } from '@ffmpeg/util';
+import { fetchFile, toBlobURL } from '@ffmpeg/util';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -54,9 +54,9 @@ export default function Home() {
       const baseURL = '/ffmpeg';
 
       await ffmpeg.load({
-        coreURL: `${baseURL}/ffmpeg-core.js`,
-        wasmURL: `${baseURL}/ffmpeg-core.wasm`,
-        workerURL: `${baseURL}/ffmpeg-core.worker.js`,
+        coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
+        wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
+        workerURL: await toBlobURL(`${baseURL}/ffmpeg-core.worker.js`, 'text/javascript'),
       });
 
       ffmpeg.on('progress', ({ progress: p }) => {
@@ -69,7 +69,8 @@ export default function Home() {
     } catch (err) {
       console.error('Failed to load FFmpeg:', err);
       setFfmpegLoadProgress('');
-      setErrorMessage('Failed to load FFmpeg. Please ensure your browser supports SharedArrayBuffer (HTTPS required).');
+      const msg = err instanceof Error ? err.message : String(err);
+      setErrorMessage(`Failed to load FFmpeg: ${msg}`);
       setStatus('error');
     }
     setFfmpegLoading(false);
